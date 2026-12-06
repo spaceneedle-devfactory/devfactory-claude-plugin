@@ -15,6 +15,15 @@ const ANSI_ESCAPE = /\u001B\[[0-9;?]*[ -/]*[@-~]/g;
 // Invisible format characters (zero-width space and joiners, word joiner, BOM, soft hyphen, …): removed so
 // that a delimiter cannot be imitated by slipping one between its characters.
 const FORMAT_CHARS = /\p{Cf}/gu;
+// Characters that render as nothing or as a blank without being format characters: Hangul fillers, the Braille
+// blank, variation selectors. Removed for the same reason.
+const BLANK_LOOKING = /[ᅟᅠ⠀ㅤﾠ︀-️]|[\u{E0100}-\u{E01EF}]/gu;
+// Slash look-alikes that NFKC leaves alone (division slash, fraction slash, big solidus).
+const SLASH_LIKE = /[∕⁄⧸]/g;
+// The name of our own delimiter never appears verbatim in third-party text: a hostile entry cannot spell a
+// closing line. Look-alike letters (other alphabets) cannot be folded exhaustively; the random id in the real
+// delimiter is what makes it unforgeable, and the agent is told so in the block header.
+const DELIMITER_NAME = /logbook-terceiros/gi;
 const BIDI_CONTROLS = /[‪-‮⁦-⁩]/g;
 
 /** Text coming from other people: no control characters, no ANSI escapes, no bidi overrides, no fake delimiters. */
@@ -29,6 +38,9 @@ export function sanitizeText(value) {
     .replace(CONTROL_CHARS, '')
     .replace(BIDI_CONTROLS, '')
     .replace(FORMAT_CHARS, '')
+    .replace(BLANK_LOOKING, '')
+    .replace(SLASH_LIKE, '/')
+    .replace(DELIMITER_NAME, 'logbook_terceiros')
     .replace(/<<<(\s*\/?\s*logbook)/gi, '‹‹‹$1');
 }
 
