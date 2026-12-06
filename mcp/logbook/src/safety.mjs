@@ -12,16 +12,23 @@ export const SAFETY_SENTENCE =
 
 const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g;
 const ANSI_ESCAPE = /\u001B\[[0-9;?]*[ -/]*[@-~]/g;
+// Invisible format characters (zero-width space and joiners, word joiner, BOM, soft hyphen, …): removed so
+// that a delimiter cannot be imitated by slipping one between its characters.
+const FORMAT_CHARS = /\p{Cf}/gu;
 const BIDI_CONTROLS = /[‪-‮⁦-⁩]/g;
 
 /** Text coming from other people: no control characters, no ANSI escapes, no bidi overrides, no fake delimiters. */
 export function sanitizeText(value) {
   if (value === null || value === undefined) return '';
+  // NFKC first: full-width and other compatibility look-alikes of '<' and '/' become the ASCII characters the
+  // delimiter check below looks for.
   return String(value)
+    .normalize('NFKC')
     .replace(/\r\n?/g, '\n')
     .replace(ANSI_ESCAPE, '')
     .replace(CONTROL_CHARS, '')
     .replace(BIDI_CONTROLS, '')
+    .replace(FORMAT_CHARS, '')
     .replace(/<<<(\s*\/?\s*logbook)/gi, '‹‹‹$1');
 }
 
