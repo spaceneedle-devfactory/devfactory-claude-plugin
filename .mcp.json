@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "devfactory-logbook": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/logbook/bin/devfactory-logbook-mcp.mjs"],
+      "env": {
+        "DEVFACTORY_AGENT": "claude-code"
+      }
+    }
+  }
+}
