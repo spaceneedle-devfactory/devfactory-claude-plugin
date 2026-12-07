@@ -8,6 +8,8 @@ calls the services, validates everything by API, tells you exactly when/what to 
 drafts a ready-to-send **admin request** whenever something needs provisioning or approval
 (new apps, prod releases, AI enablement, keys).
 
+> **Logbook:** this repository holds one of its clients. Map of every piece, status and backlog: [devfactory-core-control/docs/logbook.md](https://github.com/spaceneedle-devfactory/devfactory-core-control/blob/main/docs/logbook.md).
+
 ## Installation
 
 ```bash
