@@ -146,7 +146,7 @@ export function createServer({ runtime, send, log = () => {} }) {
         if (isObject(params) && params.cursor !== undefined && params.cursor !== null && params.cursor !== '') {
           throw new RpcError(ERR.invalidParams, 'Invalid cursor: this server returns every tool in one page.');
         }
-        const tools = listedTools();
+        const tools = listedTools(runtime.env);
         return era === 'modern' ? modernEnvelope({ tools, ttlMs: TOOLS_TTL_MS, cacheScope: 'public' }) : { tools };
       }
       case 'tools/call': {

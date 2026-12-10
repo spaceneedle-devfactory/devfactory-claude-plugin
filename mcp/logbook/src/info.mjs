@@ -4,7 +4,7 @@
 
 export const SERVER_NAME = 'devfactory-logbook';
 export const SERVER_TITLE = 'Dev Factory Logbook';
-export const SERVER_VERSION = '0.1.0';
+export const SERVER_VERSION = '0.2.0';
 export const SERVER_DESCRIPTION =
   'Read and write the Dev Factory Logbook (shared findings, gotchas, decisions, how-tos and questions) and check the inbox.';
 
